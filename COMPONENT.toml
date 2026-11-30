@@ -1,0 +1,9 @@
+[component]
+name = "key-manager"
+description = "Encryption key lifecycle management"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "security"
+provides = ["key-lifecycle", "key-metadata"]
+depends = []
+entrypoint = "sigmaos-key-manager"
