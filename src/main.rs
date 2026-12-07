@@ -56,8 +56,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     match args[1].as_str() {
         "keys" => {
             for k in mgr.list_keys() {
-                println!("{} [{}] {:?} {}bit state={:?} usable={}",
-                    k.id, k.name, k.algorithm, k.size_bits, k.state, k.is_usable());
+                println!(
+                    "{} [{}] {:?} {}bit state={:?} usable={}",
+                    k.id,
+                    k.name,
+                    k.algorithm,
+                    k.size_bits,
+                    k.state,
+                    k.is_usable()
+                );
             }
         }
         "usable" => {
@@ -67,7 +74,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         "add" => {
             if args.len() < 8 {
-                eprintln!("Usage: {} add <id> <name> <type> <algo> <bits> <material-path>", args[0]);
+                eprintln!(
+                    "Usage: {} add <id> <name> <type> <algo> <bits> <material-path>",
+                    args[0]
+                );
                 process::exit(1);
             }
             let key_type = parse_key_type(&args[4]).unwrap_or(KeyType::Symmetric);
@@ -147,9 +157,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "pending-rotation" => {
             let days: i64 = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(365);
             for k in mgr.keys_pending_rotation(days) {
-                println!("{} {} created={} rotated={:?}",
-                    k.id, k.name, k.created_at,
-                    k.rotated_at.map(|t| t.to_string()));
+                println!(
+                    "{} {} created={} rotated={:?}",
+                    k.id,
+                    k.name,
+                    k.created_at,
+                    k.rotated_at.map(|t| t.to_string())
+                );
             }
         }
         "stats" => {

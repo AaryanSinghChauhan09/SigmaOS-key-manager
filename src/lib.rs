@@ -142,7 +142,7 @@ impl KeyRecord {
 
     /// Returns true if the key is expired relative to now.
     pub fn is_expired(&self) -> bool {
-        self.expires_at.map_or(false, |e| Utc::now() >= e)
+        self.expires_at.is_some_and(|e| Utc::now() >= e)
     }
 
     /// Returns true if the key is usable (active and not expired).
@@ -241,7 +241,7 @@ impl KeyManager {
         self.keys
             .values()
             .filter(|k| k.state == KeyState::Active)
-            .filter(|k| k.created_at < cutoff || k.rotated_at.map_or(false, |r| r < cutoff))
+            .filter(|k| k.created_at < cutoff || k.rotated_at.is_some_and(|r| r < cutoff))
             .collect()
     }
 
@@ -317,7 +317,8 @@ mod tests {
             KeyAlgorithm::Aes256,
             256,
             KeyMaterialRef::FilePath("/k".to_string()),
-        ).is_err());
+        )
+        .is_err());
         assert!(KeyRecord::new(
             "id".to_string(),
             "".to_string(),
@@ -325,7 +326,8 @@ mod tests {
             KeyAlgorithm::Aes256,
             256,
             KeyMaterialRef::FilePath("/k".to_string()),
-        ).is_err());
+        )
+        .is_err());
     }
 
     #[test]
@@ -372,7 +374,10 @@ mod tests {
         mgr.add_key(key("k1")).unwrap();
         mgr.revoke_key("k1").unwrap();
         assert_eq!(mgr.usable_keys().len(), 0);
-        assert!(matches!(mgr.revoke_key("k1"), Err(KeyError::AlreadyRevoked(_))));
+        assert!(matches!(
+            mgr.revoke_key("k1"),
+            Err(KeyError::AlreadyRevoked(_))
+        ));
     }
 
     #[test]
@@ -439,8 +444,12 @@ mod tests {
             KeyType::Asymmetric,
             KeyAlgorithm::Rsa4096,
             4096,
-            KeyMaterialRef::Hsm { module: "pkcs11".to_string(), handle: "0x01".to_string() },
-        ).unwrap();
+            KeyMaterialRef::Hsm {
+                module: "pkcs11".to_string(),
+                handle: "0x01".to_string(),
+            },
+        )
+        .unwrap();
         assert!(matches!(k1.material_ref, KeyMaterialRef::Hsm { .. }));
 
         let k2 = KeyRecord::new(
@@ -449,8 +458,15 @@ mod tests {
             KeyType::Dek,
             KeyAlgorithm::ChaCha20Poly1305,
             256,
-            KeyMaterialRef::SecretManager { provider: "vault".to_string(), id: "secret/1".to_string() },
-        ).unwrap();
-        assert!(matches!(k2.material_ref, KeyMaterialRef::SecretManager { .. }));
+            KeyMaterialRef::SecretManager {
+                provider: "vault".to_string(),
+                id: "secret/1".to_string(),
+            },
+        )
+        .unwrap();
+        assert!(matches!(
+            k2.material_ref,
+            KeyMaterialRef::SecretManager { .. }
+        ));
     }
 }
