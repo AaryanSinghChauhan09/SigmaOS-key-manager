@@ -1,6 +1,6 @@
 ---
 name: sigmaos-key-manager-maintenance
-description: Maintain SigmaOS-key-manager (system): Encryption key lifecycle management
+description: "Maintain SigmaOS-key-manager (system): Encryption key lifecycle management"
 ---
 
 # SigmaOS-key-manager Maintenance & Parity Skill
