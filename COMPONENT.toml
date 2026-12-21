@@ -7,3 +7,6 @@ category = "security"
 provides = ["key-lifecycle", "key-metadata"]
 depends = []
 entrypoint = "sigmaos-key-manager"
+
+[maturity]
+status = "implemented"
