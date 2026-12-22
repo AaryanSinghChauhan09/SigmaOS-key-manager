@@ -8,5 +8,9 @@ provides = ["key-lifecycle", "key-metadata"]
 depends = []
 entrypoint = "sigmaos-key-manager"
 
+[contract]
+provides = ["sigmaos-key-manager"]
+depends_on = []
+
 [maturity]
 status = "implemented"

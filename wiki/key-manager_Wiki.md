@@ -6,7 +6,7 @@ Encryption key lifecycle management
 
 SigmaOS-key-manager is a SigmaOS component. **Category:** security
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-key-manager`
 
 **Depends on:** (none)
 
