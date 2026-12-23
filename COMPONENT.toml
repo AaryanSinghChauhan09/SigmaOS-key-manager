@@ -5,12 +5,10 @@ version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
 category = "security"
-provides = ["key-lifecycle", "key-metadata"]
-depends = []
 entrypoint = "sigmaos-key-manager"
 
 [contract]
-provides = ["sigmaos-key-manager"]
+provides = ["sigmaos-key-manager", "key-lifecycle", "key-metadata"]
 depends_on = []
 
 [maturity]
