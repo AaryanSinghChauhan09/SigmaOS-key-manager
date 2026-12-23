@@ -32,6 +32,13 @@ sigmaos-key-manager path
 
 This manager stores **metadata only**. Key material must live in a file with restrictive permissions, an HSM, or a secret manager — referenced via `KeyMaterialRef`.
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+```
+
 ## See Also
 
 - [SigmaOS-luks](https://github.com/AaryanSinghChauhan09/SigmaOS-luks) — LUKS disk encryption helpers for SigmaOS
