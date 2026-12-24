@@ -11,7 +11,7 @@ Apply this skill when aligning `SigmaOS-key-manager` (`Security, Sandboxing & Id
 
 - **Debian Benchmark:** Debian Hardening (`-fPIE`, `_FORTIFY_SOURCE=3`, AppArmor/Landlock) and Tails/Parrot ephemeral `/run` live hardening
 - **Linux Mint Benchmark:** Linux Mint `mintnanny`/firewall (`ufw`) sane defaults and zero-prompt-clutter security hygiene
-- **Contract:** `provides`: `sigmaos-key-manager` · `depends_on`: none
+- **Contract:** `provides`: `sigmaos-key-manager`, `key-lifecycle`, `key-metadata` · `depends_on`: none
 
 ## 2. Packaging, FHS & Identity Rules
 
