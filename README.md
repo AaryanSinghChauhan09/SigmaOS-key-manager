@@ -47,5 +47,5 @@ cargo test
 ## See Also
 
 - [SigmaOS-luks](https://github.com/AaryanSinghChauhan09/SigmaOS-luks) — LUKS disk encryption helpers for SigmaOS
-- [SigmaOS-privilege-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-privilege-manager) — SigmaOS privilege manager for sudo/doas-like privilege escalation
+- [SigmaOS-privilege-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-privilege-manager) — Privilege manager for sudo/doas-like privilege escalation
 - [SigmaOS-security-scanner](https://github.com/AaryanSinghChauhan09/SigmaOS-security-scanner) — Security vulnerability scanning
