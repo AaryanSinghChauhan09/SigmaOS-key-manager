@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 use sigmaos_key_manager::{KeyAlgorithm, KeyManager, KeyMaterialRef, KeyRecord, KeyType};
 use std::path::PathBuf;
 use std::process;
