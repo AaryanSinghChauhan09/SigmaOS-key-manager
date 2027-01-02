@@ -1,6 +1,7 @@
 ## SigmaOS-key-manager
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-key-manager — Development Plan
 - [key-manager_Wiki](key-manager_Wiki.md) — SigmaOS-key-manager Component Wiki
 
 ## Fleet
